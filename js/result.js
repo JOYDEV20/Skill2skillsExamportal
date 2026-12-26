@@ -12,17 +12,13 @@ const student =
       )
    );
 
-if (!result) {
-
-   window.location =
-      "login.html";
-
+if (!result || !student) {
+   window.location = "login.html";
 }
 
 document.getElementById(
    "studentName"
-).innerHTML =
-   student.name;
+).innerHTML = student.name;
 
 document.getElementById(
    "studentRoll"
@@ -30,72 +26,111 @@ document.getElementById(
    "Roll No : " +
    student.roll;
 
+const reviews =
+   Array.isArray(result.result)
+      ? result.result
+      : [];
+
+const correctCount =
+   reviews.filter(
+      q =>
+         q.yourAnswer ===
+         q.correctAnswer
+   ).length;
+
+const wrongCount =
+   reviews.length -
+   correctCount;
+
+const marksPerQuestion = 4;
+const calculatedMarks =
+   correctCount *
+   marksPerQuestion;
+const fullMarks =
+   reviews.length *
+   marksPerQuestion;
+
 document.getElementById(
    "marks"
 ).innerHTML =
-   result.marks;
+   calculatedMarks;
+
+document.getElementById(
+   "fullMarks"
+).innerHTML =
+   fullMarks;
 
 document.getElementById(
    "correct"
 ).innerHTML =
-   result.marks;
-
-const wrong =
-   result.total -
-   result.marks;
+   correctCount;
 
 document.getElementById(
    "wrong"
 ).innerHTML =
-   wrong;
-
-const percentage =
-   (
-      result.marks /
-      result.total
-   ) * 100;
-
-document.getElementById(
-   "percentage"
-).innerHTML =
-   percentage.toFixed(2)
-   + "%";
+   wrongCount;
 
 
 
-const status =
-   document.getElementById(
-      "status"
-   );
-
-if (
-   percentage >= 40
+function optionText(
+   question,
+   answer
 ) {
+   if (
+      answer === null ||
+      answer === undefined ||
+      answer === ""
+   ) {
+      return "Not Answered";
+   }
 
-   status.innerHTML =
-      "PASS";
+   const normalized =
+      String(answer).trim();
 
-   status.classList.add(
-      "pass"
-   );
+   if (
+      /^[A-D]$/i.test(
+         normalized
+      )
+   ) {
+      const option =
+         normalized
+            .toUpperCase();
+      const key =
+         option.toLowerCase();
 
-}
-else {
+      if (
+         question &&
+         question[key] !== undefined
+      ) {
+         return question[key];
+      }
 
-   status.innerHTML =
-      "FAIL";
+      if (
+         question &&
+         question[option] !== undefined
+      ) {
+         return question[option];
+      }
 
-   status.classList.add(
-      "fail"
-   );
+      if (
+         Array.isArray(
+            question.options
+         )
+      ) {
+         return question.options[
+            option.charCodeAt(0) -
+            65
+         ] || normalized;
+      }
+   }
 
+   return normalized;
 }
 
 let html = "";
 
-result.result.forEach(
+reviews.forEach(
    q => {
-
       const isCorrect =
          q.yourAnswer ===
          q.correctAnswer;
@@ -115,9 +150,10 @@ result.result.forEach(
             : "wrong"
          }">
 
-      ${q.yourAnswer ||
-         "Not Answered"
-         }
+      ${optionText(
+         q,
+         q.yourAnswer
+      )}
 
       </span>
       </p>
@@ -126,7 +162,10 @@ result.result.forEach(
       Correct Answer :
       <span class="correct">
 
-      ${q.correctAnswer}
+      ${optionText(
+         q,
+         q.correctAnswer
+      )}
 
       </span>
       </p>
@@ -143,3 +182,12 @@ document
    )
    .innerHTML =
    html;
+
+document
+   .getElementById(
+      "downloadPdf"
+   )
+   .addEventListener(
+      "click",
+      () => window.print()
+   );

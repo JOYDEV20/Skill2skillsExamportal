@@ -21,6 +21,17 @@ h1 {
    text-align: center;
 }
 
+.result-logo {
+   display: block;
+   max-width: 180px;
+   max-height: 90px;
+   margin: 0 auto 15px;
+}
+
+.result-logo[src="assets/logo.png"] {
+   object-fit: contain;
+}
+
 .student-box {
    text-align: center;
    margin-bottom: 30px;
@@ -73,4 +84,40 @@ h1 {
 
 .wrong {
    color: red;
+}
+
+#downloadPdf {
+   display: block;
+   margin: 30px auto 0;
+   padding: 12px 20px;
+   border: 0;
+   border-radius: 8px;
+   background: #2563eb;
+   color: white;
+   font-size: 16px;
+   cursor: pointer;
+}
+
+@media print {
+   body {
+      background: white;
+   }
+
+   .container {
+      max-width: none;
+      padding: 0;
+   }
+
+   .card {
+      box-shadow: none;
+      padding: 20px;
+   }
+
+   #downloadPdf {
+      display: none;
+   }
+
+   .answer-card {
+      break-inside: avoid;
+   }
 }

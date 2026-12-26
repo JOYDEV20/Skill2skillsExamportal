@@ -35,11 +35,7 @@ async function
 
    const response =
       await fetch(
-
-         `${API_URL}
-?action=questions
-&set=${student.set}`
-
+         `${API_URL}?action=questions&set=${encodeURIComponent(student.set)}`
       );
 
    const data =
@@ -50,7 +46,7 @@ async function
    ) {
 
       renderQuestions(
-         data.questions.slice(0, 10)
+         data.questions
       );
 
    }
@@ -141,7 +137,7 @@ function startTimer() {
 
    if (!duration) {
 
-      duration = 10 * 60;
+      duration = 25 * 60;
 
    } else {
 

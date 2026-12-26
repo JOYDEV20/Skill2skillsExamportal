@@ -2,7 +2,7 @@
 <html>
 
 <head>
-  <title>Exam Result</title>
+  <title>Skill2Skills - Exam Result</title>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <link rel="stylesheet" href="css/result.css">
@@ -14,7 +14,9 @@
 
     <div class="card">
 
-      <h1>Exam Result</h1>
+      <img class="result-logo" src="assets/logo.png" alt="Skill2Skills logo">
+
+      <h1>Skill2Skills Exam Result</h1>
 
       <div class="student-box">
         <h3 id="studentName"></h3>
@@ -25,7 +27,12 @@
 
         <div class="box">
           <h2 id="marks">0</h2>
-          <p>Total Marks</p>
+          <p>Obtained Marks</p>
+        </div>
+
+        <div class="box">
+          <h2 id="fullMarks">0</h2>
+          <p>Full Marks</p>
         </div>
 
         <div class="box">
@@ -38,18 +45,13 @@
           <p>Wrong</p>
         </div>
 
-        <div class="box">
-          <h2 id="percentage">0%</h2>
-          <p>Percentage</p>
-        </div>
-
       </div>
-
-      <div id="status"></div>
 
       <h2>Answer Review</h2>
 
       <div id="answers"></div>
+
+      <button id="downloadPdf" type="button">Download Result as PDF</button>
 
     </div>
 

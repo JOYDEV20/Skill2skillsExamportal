@@ -17,7 +17,7 @@ body{
   linear-gradient(
     135deg,
     #0f172a,
-    #EC2563,
+    #2563eb,
     #333333
   );
 
@@ -114,7 +114,7 @@ button{
 
   border-radius:15px;
 
-  background:#f3195e;
+  background:#2563eb;
 
   color:white;
 
@@ -130,7 +130,7 @@ button:hover{
   transform:
   translateY(-3px);
 
-  background:#f0447b;
+  background:#1d4ed8;
 }
 
 @keyframes fadeIn{
